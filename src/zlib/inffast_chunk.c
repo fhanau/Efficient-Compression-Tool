@@ -25,6 +25,8 @@
  * For conditions of distribution and use, see copyright notice in zlib.h
  */
 
+#if defined(INFLATE_CHUNK_SIMD_NEON) || defined(INFLATE_CHUNK_SIMD_SSE2)
+
 #include "zutil.h"
 #include "inftrees.h"
 #include "inflate.h"
@@ -375,3 +377,5 @@ void ZLIB_INTERNAL inflate_fast_chunk_(z_streamp strm, unsigned start) {
  */
 
 #endif /* !ASMINF */
+
+#endif /* INFLATE_CHUNK_SIMD_NEON || INFLATE_CHUNK_SIMD_SSE2 */
