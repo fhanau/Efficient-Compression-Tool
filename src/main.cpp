@@ -61,12 +61,14 @@ static void Usage() {
             " -zip              Compress file(s) with ZIP algorithm\n"
             " -gzip             Compress file(s) with GZIP algorithm\n"
             " -quiet            Print only error messages\n"
-            " -help             Print this help\n"
+            " -help, --help     Print this help\n"
             " -keep             Keep modification time\n"
             "Advanced Options:\n"
             " --disable-png     Disable PNG optimization\n"
             " --disable-jpg     Disable JPEG optimization\n"
-            " --strict          Enable strict losslessness\n"
+            " --strict          Keep RGB values of fully transparent PNG pixels\n"
+            "                   Preserve file contents when recompressing ZIP archives\n"
+            "                   Reject GZIP files with a comment or extra field\n"
             " --reuse           Keep PNG filter and colortype\n"
             " --allfilters      Try all PNG filter modes\n"
             " --allfilters-b    Try all PNG filter modes, including brute force strategies\n"
@@ -568,7 +570,7 @@ int main(int argc, const char * argv[]) {
             }
             else if (strncmp(argv[i], "-gzip", strlen) == 0) {Options.Gzip = true;}
             else if (strncmp(argv[i], "-zip", strlen) == 0) {Options.Zip = true; Options.Gzip = true;}
-            else if (strncmp(argv[i], "-help", strlen) == 0) {Usage(); return 0;}
+            else if (strncmp(argv[i], "-help", strlen) == 0 || strcmp(argv[i], "--help") == 0) {Usage(); return 0;}
             else if (strncmp(argv[i], "-quiet", strlen) == 0) {Options.SavingsCounter = false;}
             else if (strncmp(argv[i], "-keep", strlen) == 0) {Options.keep = true;}
             else if (strcmp(argv[i], "--disable-jpeg") == 0 || strcmp(argv[i], "--disable-jpg") == 0 ){Options.JPEG_ACTIVE = false;}
